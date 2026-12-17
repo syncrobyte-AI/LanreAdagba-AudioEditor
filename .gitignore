@@ -1,0 +1,30 @@
+# C++ / CMake / Build outputs
+build/
+bin/
+obj/
+x64/
+Debug/
+Release/
+*.lib
+*.pdb
+*.ilk
+*.obj
+*.tlog
+*.exp
+*.exe
+*.dll
+.vs/
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.kdbx
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.log

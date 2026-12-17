@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LanreAdagba Audio Editor - User Manual</title>
+    <style>
+        :root {
+            --bg-color: #121214;
+            --card-bg: #1e1e24;
+            --text-color: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-color: #00e5ff;
+            --accent-hover: #00b8cc;
+            --border-color: #2d3748;
+            --code-bg: #0f0f11;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin: 0 0 0.5rem 0;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            font-size: 1.8rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-top: 2.5rem;
+        }
+
+        h3 {
+            color: #f8fafc;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+        }
+
+        p {
+            margin: 0 0 1rem 0;
+        }
+
+        ul, ol {
+            margin: 0 0 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        code {
+            font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+            background-color: var(--code-bg);
+            color: #38bdf8;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+            background-color: var(--code-bg);
+            color: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            margin: 0 0 1.5rem 0;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+            border-radius: 0;
+            font-size: 0.95em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--code-bg);
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background-color: #0369a1;
+            color: #e0f2fe;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .badge-premium {
+            background-color: #701a75;
+            color: #fdf4ff;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+            margin-top: 3rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>LanreAdagba Audio Editor</h1>
+            <p class="subtitle">Broadcast-Grade Audio Restoration & Enhancer - Version 1.0.0 User Manual</p>
+        </header>
+
+        <section id="introduction">
+            <h2>1. Introduction</h2>
+            <div class="card">
+                <p><strong>LanreAdagba Audio Editor</strong> is a professional-grade audio utility designed for podcasts, broadcasts, and archival sound engineering. It provides high-performance offline restoration pipeline alongside real-time playback monitoring using low-latency SPSC ring buffers.</p>
+                <p>Key restoration components include:</p>
+                <ul>
+                    <li><strong>De-clicker:</strong> High-sensitivity sample interpolation stage targeting impulsive pops.</li>
+                    <li><strong>Hum Notch Filter:</strong> Harmonic notch arrays tuned automatically to 50 Hz or 60 Hz hum profiles.</li>
+                    <li><strong>Wiener Noise Gate:</strong> Spectral-subtraction denoising using 2048-sample, 75% overlapped Hann windowing.</li>
+                    <li><strong>De-esser:</strong> Sibilance gain reduction targeting standard vocal frequencies.</li>
+                    <li><strong>Noise Gate, Compressor &amp; Limiter:</strong> Dynamic range management and brickwall safety ceiling.</li>
+                    <li><strong>Loudness Normalizer:</strong> Automatic makeup gain calculation targeting industry LUFS standards.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="gui-operations">
+            <h2>2. Graphical User Interface (GUI)</h2>
+            <p>The GUI version provides real-time waveform visualization, parameter adjustment, and a dedicated export dialog.</p>
+            
+            <h3>Core Layout</h3>
+            <ul>
+                <li><strong>Waveform Visualizer:</strong> Displays the loaded audio file with peak-envelope graphics. Shows playback head sync in real-time.</li>
+                <li><strong>Playback Controls:</strong> Start, Pause, Stop, Seek, and Loop playback.</li>
+                <li><strong>DSP Pipeline Panels:</strong> Toggles and sliders for configuring Hum Detection, Wiener Denoising, De-esser, Gate, Compressor, Loudness, and Limiter parameters.</li>
+                <li><strong>Level Meters:</strong> Dual vertical meters representing Peak and RMS outputs in dBFS.</li>
+            </ul>
+
+            <h3>Export Dialog</h3>
+            <p>Click <code>File > Export Audio</code> to bring up the advanced export settings:</p>
+            <ul>
+                <li><strong>Format Selection:</strong> Export as high-quality WAV or compressed FLAC.</li>
+                <li><strong>Resolution Options:</strong> 16-bit signed integer, 24-bit signed integer, or 32-bit float (WAV only).</li>
+                <li><strong>Resampling rates:</strong> Convert output sample rate (Original, 44.1kHz, 48kHz, or 96kHz).</li>
+                <li><strong>Dither Toggle:</strong> Applies PCG32 triangular probability density function (TPDF) dither on integer exports.</li>
+                <li><strong>Loudness Normalization:</strong> Normalizes master loudness directly to your chosen LUFS target.</li>
+            </ul>
+        </section>
+
+        <section id="cli-options">
+            <h2>3. Command Line Interface (CLI) Options</h2>
+            <p>The editor includes a CLI runner for automated script processing and headless batch restoration.</p>
+            
+            <pre><code>LanreAdagba-AudioEditor.exe [options]</code></pre>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Option</th>
+                        <th>Argument</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>--input</code></td>
+                        <td><code>&lt;path&gt;</code></td>
+                        <td>Path to input audio file (or directory if <code>--batch</code> is set)</td>
+                    </tr>
+                    <tr>
+                        <td><code>--output</code></td>
+                        <td><code>&lt;path&gt;</code></td>
+                        <td>Path to output audio file (or directory if <code>--batch</code> is set)</td>
+                    </tr>
+                    <tr>
+                        <td><code>--declick</code></td>
+                        <td><code>&lt;0.0-1.0&gt;</code></td>
+                        <td>Enable de-clicker stage and set sensitivity</td>
+                    </tr>
+                    <tr>
+                        <td><code>--hum</code></td>
+                        <td><code>&lt;0.0-1.0&gt;</code></td>
+                        <td>Enable hum notch filter and set notch attenuation depth</td>
+                    </tr>
+                    <tr>
+                        <td><code>--deesser</code></td>
+                        <td><code>&lt;3000-9000&gt;</code></td>
+                        <td>Enable vocal de-esser stage at center frequency in Hz</td>
+                    </tr>
+                    <tr>
+                        <td><code>--gate</code></td>
+                        <td><code>&lt;db&gt;</code></td>
+                        <td>Enable noise gate and set threshold in dB (e.g. -45.0)</td>
+                    </tr>
+                    <tr>
+                        <td><code>--compressor</code></td>
+                        <td><code>&lt;db&gt;</code></td>
+                        <td>Enable compressor and set threshold in dB (e.g. -18.0)</td>
+                    </tr>
+                    <tr>
+                        <td><code>--limiter</code></td>
+                        <td><code>&lt;db&gt;</code></td>
+                        <td>Enable look-ahead limiter and set threshold in dB (e.g. -1.0)</td>
+                    </tr>
+                    <tr>
+                        <td><code>--lufs</code></td>
+                        <td><code>&lt;db&gt;</code></td>
+                        <td>Enable Loudness Normalization to target LUFS level (e.g. -16.0)</td>
+                    </tr>
+                    <tr>
+                        <td><code>--batch</code></td>
+                        <td>None</td>
+                        <td>Enable directory-based batch processing</td>
+                    </tr>
+                    <tr>
+                        <td><code>--verbose</code></td>
+                        <td>None</td>
+                        <td>Output detailed logs during execution</td>
+                    </tr>
+                    <tr>
+                        <td><code>--run-tests</code></td>
+                        <td>None</td>
+                        <td>Run internal verification test suite and exit</td>
+                    </tr>
+                    <tr>
+                        <td><code>--help</code></td>
+                        <td>None</td>
+                        <td>Show CLI help menu</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>CLI Usage Examples</h3>
+            <p>1. Fast restoration of a single podcast file:</p>
+            <pre><code>LanreAdagba-AudioEditor.exe --input podcast.wav --output podcast_clean.wav --declick 0.5 --hum 0.8 --lufs -16.0 --limiter -1.0</code></pre>
+            
+            <p>2. Batch clean an entire folder of files with a noise gate and compressor:</p>
+            <pre><code>LanreAdagba-AudioEditor.exe --input C:\RawAudio --output C:\CleanAudio --batch --gate -48.0 --compressor -18.0 --verbose</code></pre>
+        </section>
+
+        <section id="operational-rules">
+            <h2>4. Engineering &amp; Operational Rules</h2>
+            <div class="card">
+                <h3>Bit Depth &amp; Dithering</h3>
+                <p>When saving to 16-bit or 24-bit depth, independent PCG32 pseudo-random noise streams are generated dynamically for each channel. This applies a Triangular Probability Density Function (TPDF) dither to completely eliminate quantization correlation (harmonic distortion/Marsaglia lattice patterns), keeping the noise floor flat and transparent at extremely low levels.</p>
+                
+                <h3>Cancellation Behavior</h3>
+                <p>Export runs asynchronously. If cancelled by clicking the user interface cancel button, files are immediately abandoned:</p>
+                <ul>
+                    <li>Partial files in the destination directory are deleted cleanly.</li>
+                    <li>For FLAC exports, the FLAC encoder resources are explicitly finalized and deleted before file cleanup to avoid resource leaks.</li>
+                </ul>
+
+                <h3>Domain Allow-List</h3>
+                <p>The update check module communicates over WinHTTP using secure TLS. The system enforces domain restrictions: only raw endpoints under <code>github.com</code> or <code>raw.githubusercontent.com</code> are permitted. This safeguards users from malicious redirect redirects or fake version hijack attempts.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 LanreAdagba-AudioEditor Team. Built for professional sound engineers.</p>
+        </footer>
+    </div>
+</body>
+</html>
